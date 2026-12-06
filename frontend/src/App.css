@@ -415,6 +415,16 @@ td strong {
   background: #efedff;
 }
 
+.status.approved {
+  background: #e6f7ed;
+  color: #16834a;
+}
+
+.status.rejected {
+  background: #fdeaea;
+  color: #d93636;
+}
+
 /* Progress */
 
 .progress-cell {

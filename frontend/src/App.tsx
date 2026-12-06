@@ -1,6 +1,8 @@
-
 import { useState } from "react";
 import "./App.css";
+import Documents from "./Documents";
+import Issues from "./Issues";
+import Tasks from "./Tasks";
 
 type Site = {
   id: number;
@@ -187,7 +189,10 @@ function App() {
               className={`nav-item ${
                 activePage === item.name ? "active" : ""
               }`}
-              onClick={() => setActivePage(item.name)}
+              onClick={() => {
+                setActivePage(item.name);
+                setSearch("");
+              }}
             >
               <span>{item.icon}</span>
               {item.name}
@@ -219,35 +224,37 @@ function App() {
         </header>
 
         <section className="page-content">
-          <div className="welcome">
-            <div>
-              <p className="date-label">CLINICAL OPERATIONS</p>
+          {activePage !== "Documents" && (
+            <div className="welcome">
+              <div>
+                <p className="date-label">CLINICAL OPERATIONS</p>
 
-              <h1>{activePage}</h1>
+                <h1>{activePage}</h1>
 
-              <p className="subtitle">
-                Monitor clinical research activities and study progress.
-              </p>
+                <p className="subtitle">
+                  Monitor clinical research activities and study progress.
+                </p>
+              </div>
+
+              {activePage === "Dashboard" && (
+                <button
+                  className="primary-button"
+                  onClick={() => setActivePage("Research Sites")}
+                >
+                  + View research sites
+                </button>
+              )}
+
+              {activePage === "Research Sites" && (
+                <button
+                  className="primary-button"
+                  onClick={openAddForm}
+                >
+                  + Add Research Site
+                </button>
+              )}
             </div>
-
-            {activePage === "Dashboard" && (
-              <button
-                className="primary-button"
-                onClick={() => setActivePage("Research Sites")}
-              >
-                + View research sites
-              </button>
-            )}
-
-            {activePage === "Research Sites" && (
-              <button
-                className="primary-button"
-                onClick={openAddForm}
-              >
-                + Add Research Site
-              </button>
-            )}
-          </div>
+          )}
 
           {activePage === "Dashboard" && (
             <>
@@ -512,8 +519,13 @@ function App() {
             </section>
           )}
 
+          {activePage === "Documents" && <Documents />}
+          {activePage === "Issues" && <Issues />}
+{activePage === "Tasks" && <Tasks />}
+
           {activePage !== "Dashboard" &&
-            activePage !== "Research Sites" && (
+            activePage !== "Research Sites" &&
+            activePage !== "Documents" && (
               <section className="panel placeholder-panel">
                 <div className="placeholder-icon">▦</div>
 
