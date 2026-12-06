@@ -48,6 +48,3 @@ npm run dev
 
 ## Project Status
 Currently in development.
-
-## Project Purpose
-This project is developed as a Computer Programming and Analysis portfolio project, focusing on practical software development and problem-solving in the life sciences industry.
